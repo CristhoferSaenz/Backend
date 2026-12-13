@@ -2,6 +2,8 @@
 # Crear el servidor
 from flask import Flask
 from db import db  # SQLAlchemy
+from flask_migrate import Migrate
+from flask_restful import Api
 
 app = Flask(__name__)
 
@@ -9,6 +11,13 @@ app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///project.db"
 # Integracion de SQLAlchemy en mi proyecto
 db.init_app(app)
+
+migrate = Migrate(app,db)
+api=Api(app)
+
+from models.clientes import ClientesModel
+from models.pedidos import PedidosModel
+from models.platos import PlatosModel
 
 if __name__ == "__main__":
    app.run(debug=True)
